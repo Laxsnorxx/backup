@@ -11,12 +11,12 @@ class RouteForm
     {
         return $schema
             ->components([
-                 Forms\Components\TextInput::make('origin')
+                Forms\Components\TextInput::make('origin')
                 ->label('Origin')
                 ->required()
                 ->maxLength(255),
 
-                 Forms\Components\TextInput::make('destination')
+                Forms\Components\TextInput::make('destination')
                 ->label('Destination')
                 ->required()
             ]);
