@@ -6,6 +6,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Table;
+use Filament\Tables;
 
 class DiscountsTable
 {
@@ -13,7 +14,12 @@ class DiscountsTable
     {
         return $table
             ->columns([
-                //
+              Tables\Columns\TextColumn::make('type')
+                ->searchable()
+                ->sortable(),
+              Tables\Columns\TextColumn::make('percent')
+                ->searchable()
+                ->sortable(),
             ])
             ->filters([
                 //

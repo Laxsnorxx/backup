@@ -7,6 +7,7 @@ use App\Filament\Resources\Routes\RouteResource;
 use App\Filament\Resources\Trips\TripResource;
 use App\Filament\Resources\TripSchedules\TripScheduleResource;
 use App\Filament\Resources\Vessels\VesselResource;
+use App\Filament\Resources\PassengerTypes\PassengerTypeResource;
 
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -72,23 +73,27 @@ return $panel
                                     ->icon('heroicon-o-currency-dollar')
                                     ->url(fn() => FareResource::getUrl('index'))
                                     ->sort(2),
-
+                                NavigationItem::make('Passenger Types')
+                                   ->icon('heroicon-o-users') 
+                                    ->url(fn() => PassengerTypeResource::getUrl('index'))
+                                    ->sort(3),
                                 NavigationItem::make('Routes')
                                     ->icon('heroicon-o-map')
                                     ->url(fn() => RouteResource::getUrl('index'))
-                                    ->sort(3),
+                                    ->sort(4),
                                 NavigationItem::make('Trips Schedules')
                                     ->icon('heroicon-o-calendar')
                                     ->url(fn() => TripScheduleResource::getUrl('index'))
-                                    ->sort(4),
+                                    ->sort(5),
                                 NavigationItem::make('Trips')
                                     ->icon('heroicon-o-map-pin')
                                     ->url(fn() => TripResource::getUrl('index'))
-                                    ->sort(5),
-                             NavigationItem::make('Vessels')
+                                    ->sort(6),
+                                NavigationItem::make('Vessels')
                                    ->icon('heroicon-o-map-pin') 
                                     ->url(fn() => VesselResource::getUrl('index'))
-                                    ->sort(6),
+                                    ->sort(7),
+                               
                     ]),
             ]);
         })
