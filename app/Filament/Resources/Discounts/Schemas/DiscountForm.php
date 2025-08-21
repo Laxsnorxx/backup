@@ -16,14 +16,15 @@ class DiscountForm
             Select::make('passenger_type_id')
                 ->label('Passenger Type')
                 ->relationship('passengerType', 'name')
-                ->searchable() // optional: para pwede gihapon mag search
-                ->preload()    // ✨ automatic i-load tanan records sa select
+                ->searchable() 
+                ->preload()  
                 ->required(),
-
-            TextInput::make('percent')
+              TextInput::make('percent')
                 ->label('Discount Percent')
                 ->numeric()
-                ->required(),
+                ->required()
+                ->suffix('%'),
+               
         ]);
     }
 }

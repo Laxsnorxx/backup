@@ -8,7 +8,7 @@ class Discount extends Model
 {
      protected $fillable = [
       'passenger_type_id',
-      'percents',
+      'percent',
     ];
     public function passengerType()
     {
