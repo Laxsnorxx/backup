@@ -12,22 +12,11 @@ class ListDiscounts extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            CreateAction::make(),
+            CreateAction::make()
+             ->label('New Discount')
+             ->icon('heroicon-o-plus'),
         ];
     }
 }
 
-    //   Action::make('addPassenger')
-    //         ->label('Add Passenger Type')
-    //         ->icon('heroicon-o-user-plus')
-    //         ->color('success')
-    //         ->form([
-    //             TextInput::make('name')->required(),
-    //         ])
-    //         ->action(function (array $data) {
-    //             PassengerType::create($data);
-    //             Notification::make()
-    //                 ->title('Passenger Added')
-    //                 ->success()
-    //                 ->send();
-    //         }),
+     
