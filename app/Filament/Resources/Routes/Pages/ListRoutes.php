@@ -29,10 +29,10 @@ class ListRoutes extends ListRecords
             Action::make('addRoute')
                 ->label('New Route')
                 ->icon('heroicon-o-plus')
-                ->color('success')
+                ->color('danger')
                 ->modalHeading('Create route')
                 ->modalSubmitActionLabel('Create')
-                ->modalWidth('2x1')
+                ->modalWidth('lg')
                 ->form([
                     Placeholder::make('info')
                         ->content('
