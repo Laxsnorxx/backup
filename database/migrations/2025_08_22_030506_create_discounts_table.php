@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('discounts', function (Blueprint $table) {
             $table->id();
-            $table->string('types');
-            $table->integer('percents');
+            $table->foreignId('passenger_type_id')->constrained('passenger_types')->cascadeOnDelete();
+            $table->integer('percent');
             $table->timestamps();
         });
     }
