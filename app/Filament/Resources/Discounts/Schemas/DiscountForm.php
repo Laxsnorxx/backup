@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Discounts\Schemas;
 
 use Filament\Schemas\Schema;
 use Filament\Forms;
+use App\Models\Discount;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 
@@ -13,11 +14,12 @@ class DiscountForm
     {
        return $schema
         ->components([
-                Select::make('routes_id')
-                    ->label('Route')
-                    ->relationship('route', 'origin') 
-                    ->preload() 
-                    ->required(),
+            Select::make('passenger_type_id')
+                ->label('Passenger Type')
+                ->relationship('passengerType', 'name')
+                ->searchable() 
+                ->preload()  
+                ->required(),
               TextInput::make('percent')
                 ->label('Discount Percent')
                 ->numeric()

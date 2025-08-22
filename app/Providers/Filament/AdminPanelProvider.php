@@ -64,25 +64,59 @@ return $panel
                             ->url(fn() => route('filament.admin.pages.dashboard'))
                             ->sort(0),
                     ])
-                    ->groups([
+                    ->groups(
+                    [
+                        NavigationGroup::make('Manage Booking')
+                            ->items(
+                            [
+                                NavigationItem::make('Bookings')
+                                    ->icon('heroicon-o-ticket')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(1),  
+                                NavigationItem::make('Cancellation Requests')
+                                    ->icon('heroicon-o-x-circle')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(2),
+                                NavigationItem::make('Reschedule Bookings')
+                                    ->icon('heroicon-o-arrow-path')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(3),   
+                            ]),
+                        NavigationGroup::make('Payments')
+                            ->items(
+                            [
+                                NavigationItem::make('Payment List')
+                                    ->icon('heroicon-o-credit-card')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(1),  
+                                NavigationItem::make('Payment Method')
+                                    ->icon('heroicon-o-banknotes')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(2),  
+                            ]),
                         NavigationGroup::make('Management')
-                            ->items([
+                            ->items(
+                            [
                                 NavigationItem::make('Discounts')
                                     ->icon('heroicon-o-tag')
                                     ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->isActiveWhen(fn () => url()->current() === DiscountResource::getUrl('index'))
                                     ->sort(1),
 
                                 NavigationItem::make('Fares')
                                     ->icon('heroicon-o-currency-dollar')
                                     ->url(fn() => FareResource::getUrl('index'))
+                                    ->isActiveWhen(fn () => url()->current() === FareResource::getUrl('index'))
                                     ->sort(2),
                                 NavigationItem::make('Passenger Types')
-                                   ->icon('heroicon-o-users') 
+                                    ->icon('heroicon-o-users') 
                                     ->url(fn() => PassengerTypeResource::getUrl('index'))
+                                    ->isActiveWhen(fn () => url()->current() === PassengerTypeResource::getUrl('index'))
                                     ->sort(3),
                                 NavigationItem::make('Routes')
                                     ->icon('heroicon-o-map')
                                     ->url(fn() => RouteResource::getUrl('index'))
+                                    ->isActiveWhen(fn () => url()->current() === RouteResource::getUrl('index'))
                                     ->sort(4),
                                 NavigationItem::make('Trips Schedules')
                                     ->icon('heroicon-o-calendar')
@@ -93,12 +127,85 @@ return $panel
                                     ->url(fn() => TripResource::getUrl('index'))
                                     ->sort(6),
                                 NavigationItem::make('Vessels')
-                                   ->icon('heroicon-o-map-pin') 
+                                ->icon('heroicon-o-map-pin') 
                                     ->url(fn() => VesselResource::getUrl('index'))
                                     ->sort(7),
-                               
-                    ]),
-            ]);
+                            ]),
+                            NavigationGroup::make('Reports')
+                            ->items(
+                            [
+                                NavigationItem::make('Office')
+                                    ->icon('heroicon-o-building-office')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(1),  
+                                NavigationItem::make('Passengers')
+                                    ->icon('heroicon-o-users')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(2),
+                                NavigationItem::make('Manifest')
+                                    ->icon('heroicon-o-clipboard-document-list')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(3),  
+                                NavigationItem::make('Sales')
+                                    ->icon('heroicon-o-chart-bar')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(4),
+                                NavigationItem::make('Voyage Histories')
+                                    ->icon('heroicon-o-archive-box')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(5),  
+                                    
+                            ]),
+                            NavigationGroup::make('Guideliness & Updates')
+                            ->items(
+                            [
+                                NavigationItem::make('FAQs')
+                                    ->icon('heroicon-o-question-mark-circle')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(1),  
+                                NavigationItem::make('Policies')
+                                    ->icon('heroicon-o-document-text')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(2),
+                                NavigationItem::make('Posts')
+                                    ->icon('heroicon-o-newspaper')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(2), 
+                                NavigationItem::make('Ticket Contents')
+                                    ->icon('heroicon-o-ticket')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(2),   
+                            ]),
+
+                            NavigationGroup::make('Settings')
+                            ->items(
+                            [
+                                NavigationItem::make('All Settings')
+                                    ->icon('heroicon-o-cog')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(1),  
+                                NavigationItem::make('Passenger List')
+                                    ->icon('heroicon-o-user-group')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(2),
+                                NavigationItem::make('Roles & Permissions')
+                                    ->icon('heroicon-o-key')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(3), 
+                                NavigationItem::make(' SMS Message')
+                                    ->icon('heroicon-o-envelope')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(4),
+                                NavigationItem::make(' Users')
+                                    ->icon('heroicon-o-users')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(5),
+                                NavigationItem::make(' Voyage')
+                                    ->icon('heroicon-o-map')
+                                    ->url(fn() => DiscountResource::getUrl('index'))
+                                    ->sort(6),   
+                            ]),
+                    ]);
         })
     ->middleware([
         EncryptCookies::class,
