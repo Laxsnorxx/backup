@@ -7,7 +7,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
-        "andreia/filament-nord-theme": "2.0.1",
+        "andreia/filament-nord-theme": "^2.0.1",
         "blade-ui-kit/blade-icons": "^1.8",
         "filafly/brisk": "*",
         "filament/filament": "4.0",

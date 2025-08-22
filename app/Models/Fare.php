@@ -15,7 +15,7 @@ class Fare extends Model
     {
         return $this->belongsTo(Route::class, 'routes_id');
     }
-     public function passengerType()
+    public function passengerType()
     {
         return $this->belongsTo(PassengerType::class, 'passenger_type_id');
     }

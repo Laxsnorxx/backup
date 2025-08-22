@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6baba1750cef36163a804b5a7a655980",
+
     "packages": [
         {
             "name": "andreia/filament-nord-theme",
