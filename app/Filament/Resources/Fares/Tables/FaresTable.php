@@ -17,13 +17,21 @@ class FaresTable
         return $table
             ->columns([
                 TextColumn::make('no')
-                ->label('No.')
-                ->rowIndex(),
+                    ->label('No.')
+                    ->rowIndex(),
                 TextColumn::make('route_id')
-                ->label('Route')
-                ->getStateUsing(function ($record) {
-                    return $record->route ? $record->route->origin . ' -> ' . $record->route->destination : '-';
-                }),
+                    ->label('Route')
+                    ->getStateUsing(function ($record) {
+                        return $record->route ? $record->route->origin . ' -> ' . $record->route->destination : '-';
+                    }),
+                TextColumn::make('passengerType.name')
+                    ->searchable()
+                    ->label('Types')
+                    ->sortable(),
+                 TextColumn::make('fare')
+                ->searchable()
+                ->label('Fare')
+                ->sortable(),
             ])
             ->filters([
                 //
