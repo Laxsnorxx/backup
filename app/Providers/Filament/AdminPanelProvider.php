@@ -39,6 +39,9 @@ return $panel
     ->id('admin')
     ->path('admin')
     ->login()
+    ->viteTheme('vendor/filafly/brisk/resources/css/theme.css')
+    ->plugin(\Andreia\FilamentNordTheme\FilamentNordThemePlugin::make())
+    ->theme(BriskTheme::class)
     ->colors([
         'primary' => Color::Amber,
     ])
