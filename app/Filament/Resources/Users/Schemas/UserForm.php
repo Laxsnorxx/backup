@@ -20,14 +20,14 @@ return $schema
                 TextInput::make('email')
                     ->label('Email Address')
                     ->email()
-                    ->unique(ignoreRecord: true) // para di mag conflict pag edit
+                    ->unique(ignoreRecord: true) 
                     ->required(),
 
                 TextInput::make('password')
                     ->label('Password')
                     ->password()
-                    ->required(fn ($livewire) => $livewire instanceof \App\Filament\Resources\Users\Pages\CreateUser) // required lang sa create
-                    ->dehydrateStateUsing(fn ($state) => !empty($state) ? bcrypt($state) : null) // auto hash
+                    ->required(fn ($livewire) => $livewire instanceof \App\Filament\Resources\Users\Pages\CreateUser)
+                    ->dehydrateStateUsing(fn ($state) => !empty($state) ? bcrypt($state) : null) 
                     ->maxLength(255),
             ]);
     }
