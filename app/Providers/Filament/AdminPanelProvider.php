@@ -28,7 +28,7 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Filament\Navigation\NavigationGroup;
 use Filament\Navigation\NavigationItem;
 use Filament\Navigation\NavigationBuilder;
-
+use App\Filament\Widgets\TripCalendar;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -39,12 +39,14 @@ return $panel
     ->id('admin')
     ->path('admin')
     ->login()
-    ->viteTheme('vendor/filafly/brisk/resources/css/theme.css')
+    ->viteTheme('resources/css/filament-theme.css')
+    ->brandLogo(fn () => view('components.brand-logo'))
     ->plugin(\Andreia\FilamentNordTheme\FilamentNordThemePlugin::make())
     ->theme(BriskTheme::class)
     ->colors([
         'primary' => Color::Amber,
     ])
+    ->font('Poppins')
     ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
     ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
     ->pages([
@@ -54,6 +56,7 @@ return $panel
     ->widgets([
         AccountWidget::class,
         FilamentInfoWidget::class,
+        TripCalendar::class,
     ])
 
         ->navigation(function (NavigationBuilder $builder): NavigationBuilder {
@@ -180,7 +183,7 @@ return $panel
                             NavigationGroup::make('Settings')
                             ->items(
                             [
-                                NavigationItem::make('All Settings')
+                                NavigationItem::make('General Settings')
                                     ->icon('heroicon-o-cog')
                                     ->url(fn() => DiscountResource::getUrl('index'))
                                     ->sort(1),  
