@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Providers\Filament;
 use App\Filament\Resources\Discounts\DiscountResource;
 use App\Filament\Resources\Fares\FareResource;
@@ -137,7 +136,7 @@ return $panel
                             NavigationGroup::make('Reports')
                             ->items(
                             [
-                                NavigationItem::make('Office')
+                                NavigationItem::make('Stations')
                                     ->icon('heroicon-o-building-office')
                                     ->url(fn() => DiscountResource::getUrl('index'))
                                     ->sort(1),  
